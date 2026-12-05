@@ -29,6 +29,9 @@ El proyecto utiliza una arquitectura cliente-servidor basada en servicios indepe
 | Contenedores | Docker |
 | Orquestación | Docker Compose |
 | Servidor web | Nginx |
+| Integración continua (CI/CD) | Jenkins |
+| Control de versiones | Git / GitHub |
+| Automatización de procesos | Jenkins Pipeline |
 | Comunicación | API REST / HTTP |
 
 ## 🏗️ Arquitectura del proyecto
@@ -77,12 +80,32 @@ ParkControl/
 │
 ├── database/
 │
+├── jenkins/
+│   └── Dockerfile
+│
+├── Jenkinsfile
 ├── docker-compose.yml
 ├── .env
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
+### Integración continua – Jenkins
+
+El proyecto incorpora Jenkins como herramienta de integración continua (CI), permitiendo automatizar procesos relacionados con la validación, construcción y verificación de las imágenes Docker de la aplicación.
+
+Jenkins se encuentra integrado con el repositorio de GitHub mediante un Pipeline definido en el archivo `Jenkinsfile`, ubicado en la raíz del proyecto.
+
+**Principales funcionalidades:**
+
+- **Integración con GitHub:** obtiene automáticamente el código fuente del repositorio.
+- **Ejecución automática:** utiliza Poll SCM para detectar cambios en el repositorio y ejecutar el Pipeline.
+- **Validación:** verifica la configuración de Docker Compose.
+- **Construcción:** construye las imágenes Docker del frontend y backend.
+- **Verificación:** comprueba que las imágenes se hayan generado correctamente.
+- **Registro de ejecuciones:** conserva el historial de compilaciones y los resultados de cada ejecución.
+
+De esta manera, Jenkins complementa Docker y Docker Compose, facilitando la automatización y el control del proceso de integración continua.
 
 ## ⚙️ Requisitos previos
 
@@ -213,7 +236,7 @@ Esto permite mantener los registros del sistema entre diferentes ejecuciones del
 
 Desarrollar un sistema web que facilite la administración de las operaciones de un parqueadero, integrando tecnologías modernas de desarrollo y herramientas de contenerización para implementar una arquitectura modular, organizada y reproducible.
 
-El proyecto también busca demostrar la construcción, configuración y comunicación entre servicios independientes mediante Docker y Docker Compose.
+El proyecto también busca demostrar la construcción, configuración y comunicación entre servicios independientes mediante Docker y Docker Compose, incorporando Jenkins como herramienta de integración continua para automatizar la validación, construcción y verificación de las imágenes de la aplicación a partir de los cambios realizados en el repositorio de GitHub.
 
 ## 👨‍💻 Autores
 
