@@ -1,0 +1,61 @@
+
+version: 2.1
+
+jobs:
+  test_backend:
+    docker:
+      - image: cimg/node:20.19
+
+    working_directory: ~/project
+
+    steps:
+      - checkout
+
+      - restore_cache:
+          keys:
+            - backend-deps-v1-{{ checksum "backend/package-lock.json" }}
+
+      - run:
+          name: Install Backend Dependencies
+          command: cd backend && npm ci
+
+      - save_cache:
+          key: backend-deps-v1-{{ checksum "backend/package-lock.json" }}
+          paths:
+            - backend/node_modules
+
+      - run:
+          name: Run Backend Tests
+          command: cd backend && npm test -- --runInBand
+
+  test_frontend:
+    docker:
+      - image: cimg/node:20.19-browsers
+
+    working_directory: ~/project
+
+    steps:
+      - checkout
+
+      - restore_cache:
+          keys:
+            - frontend-deps-v1-{{ checksum "frontend/package-lock.json" }}
+
+      - run:
+          name: Install Frontend Dependencies
+          command: cd frontend && npm ci
+
+      - save_cache:
+          key: frontend-deps-v1-{{ checksum "frontend/package-lock.json" }}
+          paths:
+            - frontend/node_modules
+
+      - run:
+          name: Run Frontend Tests
+          command: cd frontend && npm test -- --watch=false --browsers=ChromeHeadless
+
+workflows:
+  parkcontrol_ci:
+    jobs:
+      - test_backend
+      - test_frontend
