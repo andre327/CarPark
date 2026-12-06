@@ -25,8 +25,12 @@ jobs:
             - backend/node_modules
 
       - run:
-          name: Run Backend Tests
+          name: Run Backend Unit Tests
           command: cd backend && npm test -- --runInBand
+
+      - run:
+          name: Build Backend
+          command: cd backend && npm run build
 
   test_frontend:
     docker:
@@ -51,8 +55,12 @@ jobs:
             - frontend/node_modules
 
       - run:
-          name: Run Frontend Tests
+          name: Run Angular Unit Tests
           command: cd frontend && npm test -- --watch=false --browsers=ChromeHeadless
+
+      - run:
+          name: Build Frontend
+          command: cd frontend && npm run build
 
 workflows:
   parkcontrol_ci:
