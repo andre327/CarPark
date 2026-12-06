@@ -1,18 +1,34 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CarService } from './car.service';
+import { beforeEach, describe, it, expect, jest } from '@jest/globals';
+import { CarController } from './car.controller';
 
-describe('CarService', () => {
-  let service: CarService;
+describe('CarController', () => {
+  let controller: CarController;
+
+  const mockCarService = {
+    create: jest.fn(),
+    findAll: jest.fn(),
+    findOne: jest.fn(),
+    update: jest.fn(),
+    remove: jest.fn(),
+  };
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [CarService],
+      controllers: [CarController],
+      providers: [
+        {
+          provide: CarService,
+          useValue: mockCarService,
+        },
+      ],
     }).compile();
 
-    service = module.get<CarService>(CarService);
+    controller = module.get<CarController>(CarController);
   });
 
   it('should be defined', () => {
-    expect(service).toBeDefined();
+    expect(controller).toBeDefined();
   });
 });

@@ -1,23 +1,21 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { Client } from './client';
+import { provideHttpClient } from '@angular/common/http';
 
 describe('Client', () => {
-  let component: Client;
-  let fixture: ComponentFixture<Client>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Client]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(Client);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+      imports: [Client],
+      providers: [
+        provideHttpClient()
+      ]
+    }).compileComponents();
   });
 
   it('should create', () => {
+    const fixture = TestBed.createComponent(Client);
+    const component = fixture.componentInstance;
+
     expect(component).toBeTruthy();
   });
 });

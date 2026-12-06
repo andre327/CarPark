@@ -15,7 +15,6 @@ import { ToolbarModule } from 'primeng/toolbar';
 
 import { ValidatorService } from 'src/shared/services/validator.service';
 import { ClientInterface } from './interfaces/client.interface';
-import { DocumentService } from '@/pages/document/services/document.service';
 import { Subject, takeUntil } from 'rxjs';
 import { Param, ResponseMessage } from 'src/shared/interfaces/base.interface';
 import { ClientService } from './services/client.service';
@@ -46,7 +45,6 @@ import { TitleCasePipe, UpperCasePipe } from '@angular/common';
 })
 export class Client implements OnInit, OnDestroy{
   private clientService = inject(ClientService);
-  private documentService = inject(DocumentService);
   private confirmationService = inject(ConfirmationService);
   private fb = inject(FormBuilder);
   private messageService = inject(MessageService);
