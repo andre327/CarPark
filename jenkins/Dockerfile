@@ -3,6 +3,7 @@ FROM jenkins/jenkins:lts
 
 USER root
 
+# Configurar repositorio oficial de Docker
 RUN apt-get update && \
     apt-get install -y ca-certificates curl && \
     install -m 0755 -d /etc/apt/keyrings && \
@@ -12,10 +13,18 @@ RUN apt-get update && \
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
       > /etc/apt/sources.list.d/docker.list && \
     apt-get update && \
-    apt-get install -y docker-ce-cli docker-compose-plugin && \
+    apt-get install -y \
+      docker-ce-cli \
+      docker-compose-plugin \
+      nodejs \
+      npm \
+      chromium && \
     rm -rf /var/lib/apt/lists/*
 
-# Crear grupo con GID 0 para acceder al socket
+# Configurar Chromium para Karma
+ENV CHROME_BIN=/usr/bin/chromium
+
+# Permitir acceso al socket Docker
 RUN usermod -aG root jenkins
 
 USER jenkins

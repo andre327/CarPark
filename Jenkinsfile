@@ -11,6 +11,28 @@ pipeline {
             }
         }
 
+        stage('Backend Unit Tests') {
+            steps {
+                echo 'Ejecutando pruebas unitarias del Backend...'
+
+                dir('backend') {
+                    sh 'npm ci'
+                    sh 'npm test -- --runInBand'
+                }
+            }
+        }
+
+        stage('Frontend Unit Tests') {
+            steps {
+                echo 'Ejecutando pruebas unitarias del Frontend...'
+
+                dir('frontend') {
+                    sh 'npm ci'
+                    sh 'npm test -- --watch=false --browsers=ChromeHeadlessNoSandbox'
+                }
+            }
+        }
+
         stage('Validate Docker Compose') {
             steps {
                 echo 'Validando configuracion de Docker Compose...'
@@ -40,7 +62,7 @@ pipeline {
 
     post {
         success {
-            echo 'Las imagenes Docker de Frontend y Backend fueron construidas correctamente.'
+            echo 'Pruebas unitarias superadas e imagenes Docker construidas correctamente.'
         }
 
         failure {
