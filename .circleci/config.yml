@@ -1,6 +1,9 @@
 
 version: 2.1
 
+orbs:
+  browser-tools: circleci/browser-tools@2.4.0
+
 jobs:
   test_backend:
     docker:
@@ -38,8 +41,16 @@ jobs:
 
     working_directory: ~/project
 
+    environment:
+      CHROME_BIN: /usr/bin/google-chrome
+    
     steps:
       - checkout
+      - browser-tools/install-browser-tools
+
+      - run:
+          name: Verify Chrome Installation
+          command: google-chrome --version
 
       - restore_cache:
           keys:
